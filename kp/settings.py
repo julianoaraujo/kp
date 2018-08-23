@@ -13,7 +13,7 @@ SECRET_KEY = '$ki3218_ciwh64=!gtwe=ki-un)x*a^4f63zwz29bzojpad_(r'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['kp.ntr.br', 'www.kp.ntr.br']
 
 
 # Application definition
