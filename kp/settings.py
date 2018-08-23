@@ -1,22 +1,14 @@
 import os
 
-# Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/2.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '$ki3218_ciwh64=!gtwe=ki-un)x*a^4f63zwz29bzojpad_(r'
+SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['kp.ntr.br', 'www.kp.ntr.br']
-
-
-# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -123,3 +115,10 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media/")
 
 # Fazer a seção expirar toda vez que o browser for fechado
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+
+# Importar as configuracoes do local
+try:
+    from .local_settings import *
+except ImportError:
+    pass
